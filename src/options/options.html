@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ProfScore — Settings</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <div class="options">
+    <!-- Header -->
+    <header class="options__header">
+      <div class="options__brand">
+        <span class="options__logo">⭐</span>
+        <div>
+          <h1 class="options__title">ProfScore Settings</h1>
+          <p class="options__subtitle">Configure your RateMyProfessors experience</p>
+        </div>
+      </div>
+    </header>
+
+    <div class="options__grid">
+      <!-- School Selection -->
+      <section class="options__card">
+        <h2 class="options__card-title">🏫 Your University</h2>
+        <p class="options__card-desc">Set your primary school for auto-detection fallback.</p>
+
+        <div class="options__field">
+          <label class="options__label" for="school-search">Search RMP Schools</label>
+          <div class="options__search-wrapper">
+            <input type="text" id="school-search" class="options__input" placeholder="e.g. Brigham Young University - Idaho" autocomplete="off">
+            <div id="school-results" class="options__dropdown" style="display:none"></div>
+          </div>
+        </div>
+
+        <div class="options__field">
+          <label class="options__label">Current School</label>
+          <p class="options__value" id="current-school">Not set — auto-detection will be used</p>
+        </div>
+      </section>
+
+      <!-- Display Settings -->
+      <section class="options__card">
+        <h2 class="options__card-title">🎨 Display</h2>
+        <p class="options__card-desc">Customize how ratings appear on the page.</p>
+
+        <div class="options__field">
+          <label class="options__label" for="badge-position">Badge Position</label>
+          <select id="badge-position" class="options__select">
+            <option value="after">After professor name</option>
+            <option value="before">Before professor name</option>
+          </select>
+        </div>
+
+        <div class="options__field">
+          <label class="options__label" for="min-rating">Minimum Rating to Display</label>
+          <div class="options__range-wrapper">
+            <input type="range" id="min-rating" class="options__range" min="0" max="4" step="0.5" value="0">
+            <span class="options__range-value" id="min-rating-value">0 (show all)</span>
+          </div>
+        </div>
+
+        <div class="options__field options__field--row">
+          <label class="options__label" for="show-not-found">Show "Not Found" badges</label>
+          <label class="options__toggle">
+            <input type="checkbox" id="show-not-found">
+            <span class="options__toggle-slider"></span>
+          </label>
+        </div>
+
+        <div class="options__field">
+          <label class="options__label" for="tooltip-delay">Tooltip Delay (ms)</label>
+          <input type="number" id="tooltip-delay" class="options__input options__input--small" min="0" max="1000" step="50" value="200">
+        </div>
+      </section>
+
+      <!-- Cache Management -->
+      <section class="options__card">
+        <h2 class="options__card-title">💾 Cache</h2>
+        <p class="options__card-desc">Professor data is cached locally to reduce API calls.</p>
+
+        <div class="options__field">
+          <label class="options__label" for="cache-ttl">Cache Duration (hours)</label>
+          <input type="number" id="cache-ttl" class="options__input options__input--small" min="1" max="168" step="1" value="24">
+        </div>
+
+        <div class="options__field options__field--row">
+          <div>
+            <span class="options__label">Cached Entries</span>
+            <p class="options__value" id="cache-count">Loading...</p>
+          </div>
+          <button class="options__btn options__btn--danger" id="btn-clear-cache">Clear All Cache</button>
+        </div>
+      </section>
+
+      <!-- Custom University -->
+      <section class="options__card">
+        <h2 class="options__card-title">🌐 Add Custom University</h2>
+        <p class="options__card-desc">Add a university that isn't auto-detected.</p>
+
+        <div class="options__field">
+          <label class="options__label" for="custom-id">University ID</label>
+          <input type="text" id="custom-id" class="options__input" placeholder="e.g. my-university">
+        </div>
+
+        <div class="options__field">
+          <label class="options__label" for="custom-name">University Name (as on RMP)</label>
+          <input type="text" id="custom-name" class="options__input" placeholder="e.g. My University">
+        </div>
+
+        <div class="options__field">
+          <label class="options__label" for="custom-domain">Registration Page Domain</label>
+          <input type="text" id="custom-domain" class="options__input" placeholder="e.g. register.myuniversity.edu">
+        </div>
+
+        <div class="options__field">
+          <label class="options__label" for="custom-selector">Professor Name CSS Selector (optional)</label>
+          <input type="text" id="custom-selector" class="options__input" placeholder="e.g. .instructor-name, td.professor">
+        </div>
+
+        <button class="options__btn options__btn--primary" id="btn-add-custom">Add University</button>
+        <p class="options__message" id="custom-message" style="display:none"></p>
+      </section>
+    </div>
+
+    <!-- Save -->
+    <div class="options__save-bar">
+      <button class="options__btn options__btn--primary options__btn--large" id="btn-save">💾 Save Settings</button>
+      <span class="options__save-status" id="save-status"></span>
+    </div>
+  </div>
+
+  <script src="options.js"></script>
+</body>
+</html>

@@ -1,0 +1,329 @@
+{
+  "universities": [
+    {
+      "id": "byui",
+      "name": "Brigham Young University - Idaho",
+      "rmpSchoolName": "Brigham Young University - Idaho",
+      "domains": ["byui.edu", "student.byui.edu", "iplan.byui.edu"],
+      "injector": "byui-iplan",
+      "selectors": {
+        "professorName": "[id$='litFacultyValue']",
+        "sectionCard": "tr",
+        "courseTitle": "[id$='lnkCourse']"
+      },
+      "nameFormat": "Last, First"
+    },
+    {
+      "id": "byu",
+      "name": "Brigham Young University",
+      "rmpSchoolName": "Brigham Young University",
+      "domains": ["mymap.byu.edu", "registrar.byu.edu", "catalog.byu.edu"],
+      "injector": "generic",
+      "selectors": {
+        "professorName": "td.instructor, [data-column='instructor'], .instructor",
+        "sectionCard": "tr.section-row, tr",
+        "courseTitle": ".course-header, .course-title"
+      },
+      "nameFormat": "Last, First"
+    },
+    {
+      "id": "byuh",
+      "name": "Brigham Young University - Hawaii",
+      "rmpSchoolName": "Brigham Young University - Hawaii",
+      "domains": ["byuh.edu"],
+      "injector": "generic",
+      "selectors": {
+        "professorName": ".instructor, [class*='instructor']",
+        "sectionCard": "tr, .section",
+        "courseTitle": ".course-title"
+      },
+      "nameFormat": "First Last"
+    },
+    {
+      "id": "usu",
+      "name": "Utah State University",
+      "rmpSchoolName": "Utah State University",
+      "domains": ["catalog.usu.edu", "banner.usu.edu", "ssb.banner.usu.edu"],
+      "injector": "generic",
+      "selectors": {
+        "professorName": ".instructor, [class*='instructor'], .dddefault a",
+        "sectionCard": ".section, tr, .pagebodydiv tr",
+        "courseTitle": ".course-title, .datadisplaytable caption"
+      },
+      "nameFormat": "First Last"
+    },
+    {
+      "id": "utah",
+      "name": "University of Utah",
+      "rmpSchoolName": "University of Utah",
+      "domains": ["student.apps.utah.edu", "class-schedule.utah.edu", "utah.edu"],
+      "injector": "generic",
+      "selectors": {
+        "professorName": ".instructor, [class*='instructor'], [class*='faculty']",
+        "sectionCard": ".class-info, .section-row, tr",
+        "courseTitle": ".course-title, .class-title"
+      },
+      "nameFormat": "First Last"
+    },
+    {
+      "id": "uf",
+      "name": "University of Florida",
+      "rmpSchoolName": "University of Florida",
+      "domains": ["one.uf.edu", "registrar.ufl.edu", "catalog.ufl.edu"],
+      "injector": "generic",
+      "selectors": {
+        "professorName": "[class*='instructor'], [class*='professor'], .instructor",
+        "sectionCard": "[class*='section'], tr",
+        "courseTitle": "[class*='course']"
+      },
+      "nameFormat": "First Last"
+    },
+    {
+      "id": "umich",
+      "name": "University of Michigan",
+      "rmpSchoolName": "University of Michigan",
+      "domains": ["atlas.ai.umich.edu", "wolverineaccess.umich.edu", "umich.edu"],
+      "injector": "generic",
+      "selectors": {
+        "professorName": "[class*='instructor'], [class*='professor']",
+        "sectionCard": "[class*='section'], tr",
+        "courseTitle": "[class*='course']"
+      },
+      "nameFormat": "First Last"
+    },
+    {
+      "id": "asu",
+      "name": "Arizona State University",
+      "rmpSchoolName": "Arizona State University",
+      "domains": ["catalog.apps.asu.edu", "webapp4.asu.edu", "asu.edu"],
+      "injector": "generic",
+      "selectors": {
+        "professorName": "[class*='instructor'], .instructor, [data-field='instructor']",
+        "sectionCard": "[class*='class-results'], tr, .class-accordion",
+        "courseTitle": "[class*='course-title'], .class-title"
+      },
+      "nameFormat": "First Last"
+    },
+    {
+      "id": "gatech",
+      "name": "Georgia Institute of Technology",
+      "rmpSchoolName": "Georgia Institute of Technology",
+      "domains": ["oscar.gatech.edu", "registrar.gatech.edu", "gatech.edu"],
+      "injector": "generic",
+      "selectors": {
+        "professorName": ".dddefault a, [class*='instructor']",
+        "sectionCard": ".pagebodydiv tr, .datadisplaytable tr",
+        "courseTitle": ".datadisplaytable caption"
+      },
+      "nameFormat": "First Last"
+    },
+    {
+      "id": "purdue",
+      "name": "Purdue University",
+      "rmpSchoolName": "Purdue University",
+      "domains": ["selfservice.mypurdue.purdue.edu", "catalog.purdue.edu", "purdue.edu"],
+      "injector": "generic",
+      "selectors": {
+        "professorName": "[class*='instructor'], .instructor, .dddefault",
+        "sectionCard": "tr, [class*='section']",
+        "courseTitle": "[class*='course'], .datadisplaytable caption"
+      },
+      "nameFormat": "First Last"
+    },
+    {
+      "id": "osu",
+      "name": "Ohio State University",
+      "rmpSchoolName": "Ohio State University",
+      "domains": ["buckeyelink.osu.edu", "registrar.osu.edu", "osu.edu"],
+      "injector": "generic",
+      "selectors": {
+        "professorName": "[class*='instructor'], .instructor",
+        "sectionCard": "[class*='section'], tr",
+        "courseTitle": "[class*='course']"
+      },
+      "nameFormat": "First Last"
+    },
+    {
+      "id": "psu",
+      "name": "Pennsylvania State University",
+      "rmpSchoolName": "Pennsylvania State University",
+      "domains": ["lionpath.psu.edu", "schedule.psu.edu", "psu.edu"],
+      "injector": "generic",
+      "selectors": {
+        "professorName": "[class*='instructor'], .instructor",
+        "sectionCard": "[class*='section'], tr",
+        "courseTitle": "[class*='course']"
+      },
+      "nameFormat": "First Last"
+    },
+    {
+      "id": "tamu",
+      "name": "Texas A&M University",
+      "rmpSchoolName": "Texas A&M University",
+      "domains": ["compass-ssb.tamu.edu", "registrar.tamu.edu", "tamu.edu"],
+      "injector": "generic",
+      "selectors": {
+        "professorName": "[class*='instructor'], .dddefault",
+        "sectionCard": "tr, [class*='section']",
+        "courseTitle": ".datadisplaytable caption, [class*='course']"
+      },
+      "nameFormat": "First Last"
+    },
+    {
+      "id": "utexas",
+      "name": "University of Texas at Austin",
+      "rmpSchoolName": "University of Texas at Austin",
+      "domains": ["utdirect.utexas.edu", "registrar.utexas.edu", "utexas.edu"],
+      "injector": "generic",
+      "selectors": {
+        "professorName": "[class*='instructor'], .instructor, [data-field='instructor']",
+        "sectionCard": "tr, [class*='section']",
+        "courseTitle": "[class*='course']"
+      },
+      "nameFormat": "First Last"
+    },
+    {
+      "id": "uiuc",
+      "name": "University of Illinois Urbana-Champaign",
+      "rmpSchoolName": "University of Illinois Urbana - Champaign",
+      "domains": ["courses.illinois.edu", "banner.apps.uillinois.edu", "illinois.edu"],
+      "injector": "generic",
+      "selectors": {
+        "professorName": "[class*='instructor'], .instructor, .app-meeting",
+        "sectionCard": "[class*='section'], tr",
+        "courseTitle": "[class*='course'], .course-title"
+      },
+      "nameFormat": "First Last"
+    },
+    {
+      "id": "uw",
+      "name": "University of Washington",
+      "rmpSchoolName": "University of Washington",
+      "domains": ["myplan.uw.edu", "sdb.admin.uw.edu", "washington.edu"],
+      "injector": "generic",
+      "selectors": {
+        "professorName": "[class*='instructor'], .instructor",
+        "sectionCard": "[class*='section'], tr",
+        "courseTitle": "[class*='course']"
+      },
+      "nameFormat": "First Last"
+    },
+    {
+      "id": "ucb",
+      "name": "University of California, Berkeley",
+      "rmpSchoolName": "University of California Berkeley",
+      "domains": ["classes.berkeley.edu", "calcentral.berkeley.edu", "berkeley.edu"],
+      "injector": "generic",
+      "selectors": {
+        "professorName": "[class*='instructor'], .instructor, .section-instructor",
+        "sectionCard": "[class*='section'], tr",
+        "courseTitle": "[class*='course'], .course-title"
+      },
+      "nameFormat": "First Last"
+    },
+    {
+      "id": "ucla",
+      "name": "University of California, Los Angeles",
+      "rmpSchoolName": "University of California Los Angeles",
+      "domains": ["sa.ucla.edu", "registrar.ucla.edu", "ucla.edu"],
+      "injector": "generic",
+      "selectors": {
+        "professorName": "[class*='instructor'], .instructor, .primaryInstructor a",
+        "sectionCard": "[class*='section'], tr",
+        "courseTitle": "[class*='course'], .class-title"
+      },
+      "nameFormat": "First Last"
+    },
+    {
+      "id": "cornell",
+      "name": "Cornell University",
+      "rmpSchoolName": "Cornell University",
+      "domains": ["classes.cornell.edu", "studentcenter.cornell.edu", "cornell.edu"],
+      "injector": "generic",
+      "selectors": {
+        "professorName": "[class*='instructor'], .instructor",
+        "sectionCard": "[class*='section'], tr",
+        "courseTitle": "[class*='course']"
+      },
+      "nameFormat": "First Last"
+    },
+    {
+      "id": "nyu",
+      "name": "New York University",
+      "rmpSchoolName": "New York University",
+      "domains": ["albert.nyu.edu", "nyu.edu"],
+      "injector": "generic",
+      "selectors": {
+        "professorName": "[class*='instructor'], .instructor",
+        "sectionCard": "[class*='section'], tr",
+        "courseTitle": "[class*='course']"
+      },
+      "nameFormat": "First Last"
+    },
+    {
+      "id": "stanford",
+      "name": "Stanford University",
+      "rmpSchoolName": "Stanford University",
+      "domains": ["explorecourses.stanford.edu", "axess.stanford.edu", "stanford.edu"],
+      "injector": "generic",
+      "selectors": {
+        "professorName": "[class*='instructor'], .instructor, .instructors",
+        "sectionCard": "[class*='section'], .searchResult",
+        "courseTitle": "[class*='course'], .courseTitle"
+      },
+      "nameFormat": "First Last"
+    },
+    {
+      "id": "mit",
+      "name": "Massachusetts Institute of Technology",
+      "rmpSchoolName": "Massachusetts Institute of Technology",
+      "domains": ["student.mit.edu", "catalog.mit.edu", "mit.edu"],
+      "injector": "generic",
+      "selectors": {
+        "professorName": "[class*='instructor'], .instructor",
+        "sectionCard": "[class*='section'], tr",
+        "courseTitle": "[class*='course']"
+      },
+      "nameFormat": "First Last"
+    },
+    {
+      "id": "umn",
+      "name": "University of Minnesota",
+      "rmpSchoolName": "University of Minnesota",
+      "domains": ["schedulebuilder.umn.edu", "myu.umn.edu", "umn.edu"],
+      "injector": "generic",
+      "selectors": {
+        "professorName": "[class*='instructor'], .instructor",
+        "sectionCard": "[class*='section'], tr",
+        "courseTitle": "[class*='course']"
+      },
+      "nameFormat": "First Last"
+    },
+    {
+      "id": "wisc",
+      "name": "University of Wisconsin - Madison",
+      "rmpSchoolName": "University of Wisconsin - Madison",
+      "domains": ["enroll.wisc.edu", "guide.wisc.edu", "wisc.edu"],
+      "injector": "generic",
+      "selectors": {
+        "professorName": "[class*='instructor'], .instructor",
+        "sectionCard": "[class*='section'], tr",
+        "courseTitle": "[class*='course']"
+      },
+      "nameFormat": "First Last"
+    },
+    {
+      "id": "unc",
+      "name": "University of North Carolina at Chapel Hill",
+      "rmpSchoolName": "University of North Carolina at Chapel Hill",
+      "domains": ["connectcarolina.unc.edu", "catalog.unc.edu", "unc.edu"],
+      "injector": "generic",
+      "selectors": {
+        "professorName": "[class*='instructor'], .instructor",
+        "sectionCard": "[class*='section'], tr",
+        "courseTitle": "[class*='course']"
+      },
+      "nameFormat": "First Last"
+    }
+  ]
+}

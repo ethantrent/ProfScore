@@ -1,0 +1,140 @@
+{
+  "manifest_version": 3,
+  "name": "ProfScore — RateMyProfessors Everywhere",
+  "version": "1.0.0",
+  "description": "See RateMyProfessors ratings instantly on any university registration page. BYU-I I-Plan deep integration included.",
+  "permissions": [
+    "storage",
+    "activeTab",
+    "scripting"
+  ],
+  "host_permissions": [
+    "https://www.ratemyprofessors.com/*"
+  ],
+  "background": {
+    "service_worker": "src/background/service-worker.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "*://*.edu/*",
+        "*://*.ac.uk/*",
+        "*://*.edu.au/*",
+        "*://*.ca/*",
+        "*://*.iplan.byui.edu/*",
+        "*://*.byui.edu/*",
+        "*://*.student.byui.edu/*",
+        "*://*.mymap.byu.edu/*",
+        "*://*.registrar.byu.edu/*",
+        "*://*.catalog.byu.edu/*",
+        "*://*.byuh.edu/*",
+        "*://*.catalog.usu.edu/*",
+        "*://*.banner.usu.edu/*",
+        "*://*.ssb.banner.usu.edu/*",
+        "*://*.student.apps.utah.edu/*",
+        "*://*.class-schedule.utah.edu/*",
+        "*://*.utah.edu/*",
+        "*://*.one.uf.edu/*",
+        "*://*.registrar.ufl.edu/*",
+        "*://*.catalog.ufl.edu/*",
+        "*://*.atlas.ai.umich.edu/*",
+        "*://*.wolverineaccess.umich.edu/*",
+        "*://*.umich.edu/*",
+        "*://*.catalog.apps.asu.edu/*",
+        "*://*.webapp4.asu.edu/*",
+        "*://*.asu.edu/*",
+        "*://*.oscar.gatech.edu/*",
+        "*://*.registrar.gatech.edu/*",
+        "*://*.gatech.edu/*",
+        "*://*.selfservice.mypurdue.purdue.edu/*",
+        "*://*.catalog.purdue.edu/*",
+        "*://*.purdue.edu/*",
+        "*://*.buckeyelink.osu.edu/*",
+        "*://*.registrar.osu.edu/*",
+        "*://*.osu.edu/*",
+        "*://*.lionpath.psu.edu/*",
+        "*://*.schedule.psu.edu/*",
+        "*://*.psu.edu/*",
+        "*://*.compass-ssb.tamu.edu/*",
+        "*://*.registrar.tamu.edu/*",
+        "*://*.tamu.edu/*",
+        "*://*.utdirect.utexas.edu/*",
+        "*://*.registrar.utexas.edu/*",
+        "*://*.utexas.edu/*",
+        "*://*.courses.illinois.edu/*",
+        "*://*.banner.apps.uillinois.edu/*",
+        "*://*.illinois.edu/*",
+        "*://*.myplan.uw.edu/*",
+        "*://*.sdb.admin.uw.edu/*",
+        "*://*.washington.edu/*",
+        "*://*.classes.berkeley.edu/*",
+        "*://*.calcentral.berkeley.edu/*",
+        "*://*.berkeley.edu/*",
+        "*://*.sa.ucla.edu/*",
+        "*://*.registrar.ucla.edu/*",
+        "*://*.ucla.edu/*",
+        "*://*.classes.cornell.edu/*",
+        "*://*.studentcenter.cornell.edu/*",
+        "*://*.cornell.edu/*",
+        "*://*.albert.nyu.edu/*",
+        "*://*.nyu.edu/*",
+        "*://*.explorecourses.stanford.edu/*",
+        "*://*.axess.stanford.edu/*",
+        "*://*.stanford.edu/*",
+        "*://*.student.mit.edu/*",
+        "*://*.catalog.mit.edu/*",
+        "*://*.mit.edu/*",
+        "*://*.schedulebuilder.umn.edu/*",
+        "*://*.myu.umn.edu/*",
+        "*://*.umn.edu/*",
+        "*://*.enroll.wisc.edu/*",
+        "*://*.guide.wisc.edu/*",
+        "*://*.wisc.edu/*",
+        "*://*.connectcarolina.unc.edu/*",
+        "*://*.catalog.unc.edu/*",
+        "*://*.unc.edu/*"
+      ],
+      "js": [
+        "src/content/ui/badge.js",
+        "src/content/ui/tooltip.js",
+        "src/content/detector.js",
+        "src/content/injectors/byui-iplan.js",
+        "src/content/content.js"
+      ],
+      "css": [
+        "src/content/ui/styles.css"
+      ],
+      "run_at": "document_idle",
+      "all_frames": true
+    }
+  ],
+  "action": {
+    "default_popup": "src/popup/popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "options_page": "src/options/options.html",
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "src/content/ui/styles.css",
+        "src/config/universities.json"
+      ],
+      "matches": [
+        "*://*.edu/*",
+        "*://*.ac.uk/*",
+        "*://*.edu.au/*",
+        "*://*.ca/*",
+        "<all_urls>"
+      ]
+    }
+  ]
+}

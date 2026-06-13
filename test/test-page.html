@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ProfScore Test Page — Simulated University Registration</title>
+  <style>
+    /* ── Reset & Base ──────────────────────────────────────────────────────── */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #f5f7fa;
+      color: #1a1a2e;
+      line-height: 1.5;
+    }
+
+    /* ── Header ────────────────────────────────────────────────────────────── */
+    .header {
+      background: #003366;
+      color: white;
+      padding: 16px 24px;
+    }
+    .header h1 { font-size: 20px; font-weight: 700; }
+    .header p { font-size: 13px; opacity: 0.8; margin-top: 2px; }
+
+    /* ── Test Banner ───────────────────────────────────────────────────────── */
+    .test-banner {
+      background: #fef3c7;
+      border-bottom: 2px solid #f59e0b;
+      padding: 12px 24px;
+      font-size: 13px;
+      color: #92400e;
+    }
+    .test-banner strong { color: #78350f; }
+
+    /* ── Layout ────────────────────────────────────────────────────────────── */
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 24px;
+    }
+
+    h2 {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 16px;
+      color: #003366;
+    }
+
+    h3 {
+      font-size: 15px;
+      font-weight: 600;
+      margin: 20px 0 12px;
+      color: #374151;
+    }
+
+    /* ── Section Cards (simulating I-Plan style) ───────────────────────────── */
+    .section-card {
+      background: white;
+      border: 1px solid #e5e7eb;
+      border-radius: 8px;
+      padding: 16px;
+      margin-bottom: 12px;
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr auto;
+      gap: 12px;
+      align-items: center;
+      transition: border-color 0.2s;
+    }
+    .section-card:hover {
+      border-color: #93c5fd;
+    }
+
+    .section-card__course {
+      font-weight: 700;
+      font-size: 15px;
+    }
+    .section-card__detail {
+      font-size: 13px;
+      color: #6b7280;
+    }
+    .section-card__detail strong {
+      color: #1f2937;
+    }
+
+    .instructor-name {
+      font-weight: 600;
+      color: #1f2937;
+      font-size: 14px;
+    }
+
+    .section-card__seats {
+      text-align: right;
+      font-size: 13px;
+    }
+    .seats-open { color: #16a34a; font-weight: 600; }
+    .seats-low { color: #dc2626; font-weight: 600; }
+
+    /* ── Table Format (simulating classic registration) ─────────────────────── */
+    .reg-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: white;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+      margin-bottom: 24px;
+    }
+    .reg-table th {
+      background: #f3f4f6;
+      padding: 10px 14px;
+      text-align: left;
+      font-size: 12px;
+      font-weight: 600;
+      color: #6b7280;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      border-bottom: 2px solid #e5e7eb;
+    }
+    .reg-table td {
+      padding: 12px 14px;
+      border-bottom: 1px solid #f3f4f6;
+      font-size: 14px;
+    }
+    .reg-table tr:hover {
+      background: #f9fafb;
+    }
+
+    /* ── Label-based Format ─────────────────────────────────────────────────── */
+    .course-block {
+      background: white;
+      border: 1px solid #e5e7eb;
+      border-radius: 8px;
+      padding: 16px;
+      margin-bottom: 12px;
+    }
+    .course-block__row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 6px;
+      font-size: 14px;
+    }
+    .course-block__label {
+      font-weight: 600;
+      color: #6b7280;
+      min-width: 100px;
+    }
+    .course-block__value {
+      color: #1f2937;
+    }
+
+    /* ── Calendar (simulating I-Plan) ──────────────────────────────────────── */
+    .calendar-grid {
+      display: grid;
+      grid-template-columns: 80px repeat(5, 1fr);
+      background: white;
+      border: 1px solid #e5e7eb;
+      border-radius: 8px;
+      overflow: hidden;
+      margin-bottom: 24px;
+    }
+    .calendar-header {
+      background: #f3f4f6;
+      padding: 10px;
+      text-align: center;
+      font-size: 12px;
+      font-weight: 600;
+      color: #6b7280;
+      text-transform: uppercase;
+      border-bottom: 1px solid #e5e7eb;
+    }
+    .calendar-time {
+      padding: 8px 10px;
+      font-size: 11px;
+      color: #9ca3af;
+      text-align: right;
+      border-bottom: 1px solid #f3f4f6;
+    }
+    .calendar-cell {
+      padding: 4px;
+      min-height: 40px;
+      border-bottom: 1px solid #f3f4f6;
+      border-left: 1px solid #f3f4f6;
+      position: relative;
+    }
+    .calendar-event {
+      background: #dbeafe;
+      border-left: 3px solid #3b82f6;
+      border-radius: 4px;
+      padding: 6px 8px;
+      font-size: 11px;
+      line-height: 1.3;
+      position: relative;
+    }
+    .calendar-event strong { display: block; }
+    .calendar-event .event-prof { color: #4b5563; }
+
+    /* ── Divider ───────────────────────────────────────────────────────────── */
+    hr {
+      border: none;
+      border-top: 1px solid #e5e7eb;
+      margin: 32px 0;
+    }
+
+    .test-note {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-radius: 8px;
+      padding: 14px 18px;
+      font-size: 13px;
+      color: #1e40af;
+      margin-bottom: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- University Header -->
+  <div class="header">
+    <h1>🎓 Simulated University — Course Registration</h1>
+    <p>Test page for ProfScore extension — mimics real registration portal layouts</p>
+  </div>
+
+  <div class="test-banner">
+    <strong>⚡ Testing ProfScore?</strong> Load the extension, then check if rating badges appear next to professor names below.
+    Open the console (F12) and look for <code>[ProfScore]</code> log messages.
+  </div>
+
+  <div class="container">
+
+    <div class="test-note">
+      This page simulates three common registration portal layouts: <strong>section cards</strong> (like BYU-I I-Plan),
+      <strong>table rows</strong> (classic registration), and <strong>label-based blocks</strong>. The extension should
+      detect professor names in all three formats.
+    </div>
+
+    <!-- ═══════════════════════════════════════════════════════════════════ -->
+    <!-- FORMAT 1: Section Cards (I-Plan style) -->
+    <!-- ═══════════════════════════════════════════════════════════════════ -->
+
+    <h2>📋 Format 1: Section Cards (I-Plan Style)</h2>
+
+    <h3>CS 241 — Data Structures</h3>
+
+    <div class="course-sections">
+      <div class="section-card">
+        <div>
+          <div class="section-card__course">Section 01</div>
+          <div class="section-card__detail">In-Person · MWF</div>
+        </div>
+        <div>
+          <div class="instructor-name">John Smith</div>
+          <div class="section-card__detail">9:00 AM – 9:50 AM</div>
+        </div>
+        <div>
+          <div class="section-card__detail">Room: <strong>STC 394</strong></div>
+          <div class="section-card__detail">Credits: 3</div>
+        </div>
+        <div class="section-card__seats">
+          <span class="seats-open">23 seats open</span>
+        </div>
+      </div>
+
+      <div class="section-card">
+        <div>
+          <div class="section-card__course">Section 02</div>
+          <div class="section-card__detail">In-Person · TR</div>
+        </div>
+        <div>
+          <div class="instructor-name">Sarah Johnson</div>
+          <div class="section-card__detail">10:30 AM – 12:00 PM</div>
+        </div>
+        <div>
+          <div class="section-card__detail">Room: <strong>STC 206</strong></div>
+          <div class="section-card__detail">Credits: 3</div>
+        </div>
+        <div class="section-card__seats">
+          <span class="seats-low">3 seats open</span>
+        </div>
+      </div>
+
+      <div class="section-card">
+        <div>
+          <div class="section-card__course">Section 03</div>
+          <div class="section-card__detail">Online</div>
+        </div>
+        <div>
+          <div class="instructor-name">Michael Chen</div>
+          <div class="section-card__detail">Asynchronous</div>
+        </div>
+        <div>
+          <div class="section-card__detail">Room: <strong>Online</strong></div>
+          <div class="section-card__detail">Credits: 3</div>
+        </div>
+        <div class="section-card__seats">
+          <span class="seats-open">15 seats open</span>
+        </div>
+      </div>
+    </div>
+
+    <h3>MATH 221 — Calculus I</h3>
+
+    <div class="course-sections">
+      <div class="section-card">
+        <div>
+          <div class="section-card__course">Section 01</div>
+          <div class="section-card__detail">In-Person · MTWF</div>
+        </div>
+        <div>
+          <div class="instructor-name">Robert Williams</div>
+          <div class="section-card__detail">8:00 AM – 8:50 AM</div>
+        </div>
+        <div>
+          <div class="section-card__detail">Room: <strong>RKS 201</strong></div>
+          <div class="section-card__detail">Credits: 4</div>
+        </div>
+        <div class="section-card__seats">
+          <span class="seats-open">30 seats open</span>
+        </div>
+      </div>
+
+      <div class="section-card">
+        <div>
+          <div class="section-card__course">Section 02</div>
+          <div class="section-card__detail">In-Person · MTWF</div>
+        </div>
+        <div>
+          <div class="instructor-name">Emily Davis</div>
+          <div class="section-card__detail">1:00 PM – 1:50 PM</div>
+        </div>
+        <div>
+          <div class="section-card__detail">Room: <strong>RKS 105</strong></div>
+          <div class="section-card__detail">Credits: 4</div>
+        </div>
+        <div class="section-card__seats">
+          <span class="seats-open">18 seats open</span>
+        </div>
+      </div>
+    </div>
+
+    <hr>
+
+    <!-- ═══════════════════════════════════════════════════════════════════ -->
+    <!-- FORMAT 2: Table Rows (Classic Registration) -->
+    <!-- ═══════════════════════════════════════════════════════════════════ -->
+
+    <h2>📊 Format 2: Table Rows (Classic Registration)</h2>
+
+    <h3>ENG 150 — Writing & Reasoning</h3>
+
+    <table class="reg-table" id="tableCourses">
+      <thead>
+        <tr>
+          <th>CRN</th>
+          <th>Section</th>
+          <th>Instructor</th>
+          <th>Days</th>
+          <th>Time</th>
+          <th>Room</th>
+          <th>Seats</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>40521</td>
+          <td>001</td>
+          <td id="pg0_V_rptCourses_ctl01_litFacultyValue" class="instructor-name">Anderson, James</td>
+          <td>MWF</td>
+          <td>9:00-9:50</td>
+          <td>HIN 236</td>
+          <td><span class="seats-open">12</span></td>
+        </tr>
+        <tr>
+          <td>40522</td>
+          <td>002</td>
+          <td id="pg0_V_rptCourses_ctl02_litFacultyValue" class="instructor-name">Martinez, Lisa</td>
+          <td>TR</td>
+          <td>10:30-12:00</td>
+          <td>HIN 104</td>
+          <td><span class="seats-open">8</span></td>
+        </tr>
+        <tr>
+          <td>40523</td>
+          <td>003</td>
+          <td id="pg0_V_rptCourses_ctl03_litFacultyValue" class="instructor-name">Thompson, David</td>
+          <td>MWF</td>
+          <td>2:00-2:50</td>
+          <td>HIN 302</td>
+          <td><span class="seats-low">2</span></td>
+        </tr>
+        <tr>
+          <td>40524</td>
+          <td>004</td>
+          <td id="pg0_V_rptCourses_ctl04_litFacultyValue" class="instructor-name">Staff</td>
+          <td>Online</td>
+          <td>Async</td>
+          <td>Online</td>
+          <td><span class="seats-open">25</span></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3>BIO 100 — Biology</h3>
+
+    <table class="reg-table">
+      <thead>
+        <tr>
+          <th>CRN</th>
+          <th>Section</th>
+          <th>Instructor</th>
+          <th>Days</th>
+          <th>Time</th>
+          <th>Room</th>
+          <th>Seats</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>41001</td>
+          <td>001</td>
+          <td class="instructor-name">Wilson, Patricia</td>
+          <td>MWF</td>
+          <td>11:00-11:50</td>
+          <td>SCI 150</td>
+          <td><span class="seats-open">45</span></td>
+        </tr>
+        <tr>
+          <td>41002</td>
+          <td>002</td>
+          <td class="instructor-name">Garcia, Carlos</td>
+          <td>TR</td>
+          <td>1:00-2:30</td>
+          <td>SCI 150</td>
+          <td><span class="seats-open">32</span></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <hr>
+
+    <!-- ═══════════════════════════════════════════════════════════════════ -->
+    <!-- FORMAT 3: Label-based Blocks -->
+    <!-- ═══════════════════════════════════════════════════════════════════ -->
+
+    <h2>🏷️ Format 3: Label-Based Blocks</h2>
+
+    <h3>HIST 220 — US History</h3>
+
+    <div class="course-block">
+      <div class="course-block__row">
+        <span class="course-block__label">Section:</span>
+        <span class="course-block__value">001 — In-Person</span>
+      </div>
+      <div class="course-block__row">
+        <span class="course-block__label">Instructor:</span>
+        <span class="course-block__value instructor-name">Thomas Brown</span>
+      </div>
+      <div class="course-block__row">
+        <span class="course-block__label">Schedule:</span>
+        <span class="course-block__value">MWF 10:00 AM – 10:50 AM</span>
+      </div>
+      <div class="course-block__row">
+        <span class="course-block__label">Location:</span>
+        <span class="course-block__value">TAY 210</span>
+      </div>
+      <div class="course-block__row">
+        <span class="course-block__label">Credits:</span>
+        <span class="course-block__value">3</span>
+      </div>
+    </div>
+
+    <div class="course-block">
+      <div class="course-block__row">
+        <span class="course-block__label">Section:</span>
+        <span class="course-block__value">002 — Hybrid</span>
+      </div>
+      <div class="course-block__row">
+        <span class="course-block__label">Professor:</span>
+        <span class="course-block__value instructor-name">Jennifer Taylor</span>
+      </div>
+      <div class="course-block__row">
+        <span class="course-block__label">Schedule:</span>
+        <span class="course-block__value">TR 2:00 PM – 3:30 PM</span>
+      </div>
+      <div class="course-block__row">
+        <span class="course-block__label">Location:</span>
+        <span class="course-block__value">TAY 105 + Online</span>
+      </div>
+      <div class="course-block__row">
+        <span class="course-block__label">Credits:</span>
+        <span class="course-block__value">3</span>
+      </div>
+    </div>
+
+    <hr>
+
+    <!-- ═══════════════════════════════════════════════════════════════════ -->
+    <!-- FORMAT 4: Calendar View -->
+    <!-- ═══════════════════════════════════════════════════════════════════ -->
+
+    <h2>📅 Format 4: Calendar View</h2>
+
+    <div class="calendar-grid">
+      <div class="calendar-header">Time</div>
+      <div class="calendar-header">Monday</div>
+      <div class="calendar-header">Tuesday</div>
+      <div class="calendar-header">Wednesday</div>
+      <div class="calendar-header">Thursday</div>
+      <div class="calendar-header">Friday</div>
+
+      <!-- 8:00 AM -->
+      <div class="calendar-time">8:00 AM</div>
+      <div class="calendar-cell">
+        <div class="calendar-event">
+          <strong>MATH 221</strong>
+          <span class="event-prof">Robert Williams</span>
+        </div>
+      </div>
+      <div class="calendar-cell"></div>
+      <div class="calendar-cell">
+        <div class="calendar-event">
+          <strong>MATH 221</strong>
+          <span class="event-prof">Robert Williams</span>
+        </div>
+      </div>
+      <div class="calendar-cell"></div>
+      <div class="calendar-cell">
+        <div class="calendar-event">
+          <strong>MATH 221</strong>
+          <span class="event-prof">Robert Williams</span>
+        </div>
+      </div>
+
+      <!-- 9:00 AM -->
+      <div class="calendar-time">9:00 AM</div>
+      <div class="calendar-cell">
+        <div class="calendar-event">
+          <strong>CS 241</strong>
+          <span class="event-prof">John Smith</span>
+        </div>
+      </div>
+      <div class="calendar-cell"></div>
+      <div class="calendar-cell">
+        <div class="calendar-event">
+          <strong>CS 241</strong>
+          <span class="event-prof">John Smith</span>
+        </div>
+      </div>
+      <div class="calendar-cell"></div>
+      <div class="calendar-cell">
+        <div class="calendar-event">
+          <strong>CS 241</strong>
+          <span class="event-prof">John Smith</span>
+        </div>
+      </div>
+
+      <!-- 10:00 AM -->
+      <div class="calendar-time">10:00 AM</div>
+      <div class="calendar-cell">
+        <div class="calendar-event">
+          <strong>ENG 150</strong>
+          <span class="event-prof">James Anderson</span>
+        </div>
+      </div>
+      <div class="calendar-cell">
+        <div class="calendar-event">
+          <strong>HIST 220</strong>
+          <span class="event-prof">Thomas Brown</span>
+        </div>
+      </div>
+      <div class="calendar-cell">
+        <div class="calendar-event">
+          <strong>ENG 150</strong>
+          <span class="event-prof">James Anderson</span>
+        </div>
+      </div>
+      <div class="calendar-cell">
+        <div class="calendar-event">
+          <strong>HIST 220</strong>
+          <span class="event-prof">Thomas Brown</span>
+        </div>
+      </div>
+      <div class="calendar-cell">
+        <div class="calendar-event">
+          <strong>ENG 150</strong>
+          <span class="event-prof">James Anderson</span>
+        </div>
+      </div>
+    </div>
+
+    <hr>
+
+    <!-- ═══════════════════════════════════════════════════════════════════ -->
+    <!-- Dynamic Content Test -->
+    <!-- ═══════════════════════════════════════════════════════════════════ -->
+
+    <h2>⚡ Dynamic Content Test</h2>
+    <p style="margin-bottom:12px;color:#6b7280;font-size:14px;">
+      Click the button below to dynamically add new section cards. ProfScore's MutationObserver should detect and inject badges.
+    </p>
+
+    <button id="add-dynamic" style="
+      padding: 10px 20px;
+      background: #3b82f6;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-bottom: 16px;
+    ">+ Add Dynamic Section</button>
+
+    <div id="dynamic-container" class="course-sections"></div>
+
+    <script>
+      const dynamicProfessors = [
+        'Elizabeth Warren',
+        'Richard Feynman',
+        'Marie Curie',
+        'Alan Turing',
+        'Ada Lovelace',
+        'Grace Hopper',
+      ];
+      let dynamicIndex = 0;
+
+      document.getElementById('add-dynamic').addEventListener('click', () => {
+        const prof = dynamicProfessors[dynamicIndex % dynamicProfessors.length];
+        dynamicIndex++;
+
+        const card = document.createElement('div');
+        card.className = 'section-card';
+        card.innerHTML = `
+          <div>
+            <div class="section-card__course">Section ${String(dynamicIndex).padStart(2, '0')}</div>
+            <div class="section-card__detail">In-Person · MWF</div>
+          </div>
+          <div>
+            <div class="instructor-name">${prof}</div>
+            <div class="section-card__detail">Dynamic addition #${dynamicIndex}</div>
+          </div>
+          <div>
+            <div class="section-card__detail">Room: <strong>DYN ${100 + dynamicIndex}</strong></div>
+            <div class="section-card__detail">Credits: 3</div>
+          </div>
+          <div class="section-card__seats">
+            <span class="seats-open">${Math.floor(Math.random() * 30) + 1} seats open</span>
+          </div>
+        `;
+
+        document.getElementById('dynamic-container').appendChild(card);
+      });
+    </script>
+
+  </div>
+</body>
+</html>

@@ -1,0 +1,419 @@
+/* ═══════════════════════════════════════════════════════════════════════════════
+   ProfScore — Injected Styles
+   All classes prefixed with `rmp-ext-` to avoid conflicts with host page CSS.
+   ═══════════════════════════════════════════════════════════════════════════════ */
+
+/* ─── Design Tokens ────────────────────────────────────────────────────────── */
+
+:root {
+  --rmp-green: #22c55e;
+  --rmp-green-bg: rgba(34, 197, 94, 0.12);
+  --rmp-green-border: rgba(34, 197, 94, 0.3);
+  --rmp-yellow: #eab308;
+  --rmp-yellow-bg: rgba(234, 179, 8, 0.12);
+  --rmp-yellow-border: rgba(234, 179, 8, 0.3);
+  --rmp-red: #ef4444;
+  --rmp-red-bg: rgba(239, 68, 68, 0.12);
+  --rmp-red-border: rgba(239, 68, 68, 0.3);
+  --rmp-gray: #6b7280;
+  --rmp-gray-bg: rgba(107, 114, 128, 0.1);
+  --rmp-gray-border: rgba(107, 114, 128, 0.25);
+
+  --rmp-tooltip-bg: rgba(15, 15, 20, 0.92);
+  --rmp-tooltip-border: rgba(255, 255, 255, 0.08);
+  --rmp-tooltip-shadow: 0 20px 60px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255,255,255,0.05);
+  --rmp-font: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --rmp-radius: 6px;
+  --rmp-radius-lg: 12px;
+}
+
+/* ─── Badge ────────────────────────────────────────────────────────────────── */
+
+.rmp-ext-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 10px;
+  border-radius: var(--rmp-radius);
+  font-family: var(--rmp-font);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.4;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  text-decoration: none !important;
+  white-space: nowrap;
+  vertical-align: middle;
+  margin-left: 6px;
+  border: 1px solid transparent;
+  animation: rmp-ext-fadeIn 0.3s ease-out;
+}
+
+.rmp-ext-badge:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* Color variants */
+.rmp-ext-badge--green {
+  background: var(--rmp-green-bg);
+  color: var(--rmp-green);
+  border-color: var(--rmp-green-border);
+}
+.rmp-ext-badge--green:hover {
+  background: rgba(34, 197, 94, 0.2);
+}
+
+.rmp-ext-badge--yellow {
+  background: var(--rmp-yellow-bg);
+  color: var(--rmp-yellow);
+  border-color: var(--rmp-yellow-border);
+}
+.rmp-ext-badge--yellow:hover {
+  background: rgba(234, 179, 8, 0.2);
+}
+
+.rmp-ext-badge--red {
+  background: var(--rmp-red-bg);
+  color: var(--rmp-red);
+  border-color: var(--rmp-red-border);
+}
+.rmp-ext-badge--red:hover {
+  background: rgba(239, 68, 68, 0.2);
+}
+
+.rmp-ext-badge--gray {
+  background: var(--rmp-gray-bg);
+  color: var(--rmp-gray);
+  border-color: var(--rmp-gray-border);
+}
+
+.rmp-ext-badge__star {
+  font-size: 11px;
+}
+
+.rmp-ext-badge__rating {
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.rmp-ext-badge__again {
+  opacity: 0.8;
+  font-weight: 500;
+  font-size: 11px;
+}
+
+.rmp-ext-badge__separator {
+  opacity: 0.3;
+  font-weight: 300;
+}
+
+.rmp-ext-badge__top {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  opacity: 0.9;
+}
+
+/* ─── Tooltip ──────────────────────────────────────────────────────────────── */
+
+.rmp-ext-tooltip {
+  position: fixed;
+  z-index: 2147483647; /* Max z-index — always on top */
+  background: var(--rmp-tooltip-bg);
+  backdrop-filter: blur(24px) saturate(1.4);
+  -webkit-backdrop-filter: blur(24px) saturate(1.4);
+  border: 1px solid var(--rmp-tooltip-border);
+  border-radius: var(--rmp-radius-lg);
+  box-shadow: var(--rmp-tooltip-shadow);
+  padding: 20px;
+  min-width: 300px;
+  max-width: 360px;
+  font-family: var(--rmp-font);
+  color: #e5e7eb;
+  pointer-events: auto;
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.rmp-ext-tooltip--visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Header: big rating number + name */
+.rmp-ext-tooltip__header {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+.rmp-ext-tooltip__score {
+  flex-shrink: 0;
+  width: 56px;
+  height: 56px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+}
+
+.rmp-ext-tooltip__score--green { background: var(--rmp-green-bg); color: var(--rmp-green); }
+.rmp-ext-tooltip__score--yellow { background: var(--rmp-yellow-bg); color: var(--rmp-yellow); }
+.rmp-ext-tooltip__score--red { background: var(--rmp-red-bg); color: var(--rmp-red); }
+.rmp-ext-tooltip__score--gray { background: var(--rmp-gray-bg); color: var(--rmp-gray); }
+
+.rmp-ext-tooltip__info {
+  flex: 1;
+  min-width: 0;
+}
+
+.rmp-ext-tooltip__name {
+  font-size: 16px;
+  font-weight: 700;
+  color: #fff;
+  margin: 0 0 2px 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.rmp-ext-tooltip__dept {
+  font-size: 12px;
+  color: #9ca3af;
+  margin: 0;
+}
+
+.rmp-ext-tooltip__count {
+  font-size: 12px;
+  color: #6b7280;
+  margin-top: 2px;
+}
+
+/* Stats grid */
+.rmp-ext-tooltip__stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.rmp-ext-tooltip__stat {
+  background: rgba(255, 255, 255, 0.04);
+  border-radius: 8px;
+  padding: 10px 12px;
+}
+
+.rmp-ext-tooltip__stat-label {
+  font-size: 11px;
+  color: #6b7280;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 4px;
+}
+
+.rmp-ext-tooltip__stat-value {
+  font-size: 18px;
+  font-weight: 700;
+  color: #fff;
+}
+
+.rmp-ext-tooltip__stat-value--green { color: var(--rmp-green); }
+.rmp-ext-tooltip__stat-value--yellow { color: var(--rmp-yellow); }
+.rmp-ext-tooltip__stat-value--red { color: var(--rmp-red); }
+
+/* Would take again bar */
+.rmp-ext-tooltip__bar-container {
+  margin-bottom: 14px;
+}
+
+.rmp-ext-tooltip__bar-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: #9ca3af;
+  margin-bottom: 6px;
+}
+
+.rmp-ext-tooltip__bar {
+  height: 6px;
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.rmp-ext-tooltip__bar-fill {
+  height: 100%;
+  border-radius: 3px;
+  transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.rmp-ext-tooltip__bar-fill--green { background: var(--rmp-green); }
+.rmp-ext-tooltip__bar-fill--yellow { background: var(--rmp-yellow); }
+.rmp-ext-tooltip__bar-fill--red { background: var(--rmp-red); }
+
+/* Tags */
+.rmp-ext-tooltip__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+.rmp-ext-tooltip__tag {
+  display: inline-block;
+  padding: 3px 8px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.06);
+  color: #d1d5db;
+  font-size: 11px;
+  font-weight: 500;
+}
+
+/* Footer links */
+.rmp-ext-tooltip__footer {
+  display: flex;
+  gap: 12px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.rmp-ext-tooltip__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  font-weight: 500;
+  color: #60a5fa !important;
+  text-decoration: none !important;
+  transition: color 0.15s;
+}
+
+.rmp-ext-tooltip__link:hover {
+  color: #93bbfd !important;
+}
+
+.rmp-ext-tooltip__link svg {
+  width: 12px;
+  height: 12px;
+}
+
+/* Not found state */
+.rmp-ext-tooltip__not-found {
+  text-align: center;
+  padding: 12px 0;
+}
+
+.rmp-ext-tooltip__not-found-icon {
+  font-size: 28px;
+  margin-bottom: 8px;
+}
+
+.rmp-ext-tooltip__not-found-text {
+  font-size: 14px;
+  color: #9ca3af;
+  margin-bottom: 8px;
+}
+
+/* ─── Sort Button (BYU-I Integration) ──────────────────────────────────────── */
+
+.rmp-ext-sort-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  border: 1px solid #d1d5db;
+  border-radius: var(--rmp-radius);
+  background: #f9fafb;
+  color: #374151;
+  font-family: var(--rmp-font);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  margin: 4px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+.rmp-ext-sort-btn:hover {
+  background: #f3f4f6;
+  border-color: #9ca3af;
+  color: #111827;
+}
+
+.rmp-ext-sort-btn--active {
+  background: #eff6ff;
+  border-color: #bfdbfe;
+  color: #1d4ed8;
+}
+
+/* ─── Calendar Pill (BYU-I Integration) ────────────────────────────────────── */
+
+.rmp-ext-calendar-pill {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-family: var(--rmp-font);
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1.4;
+  z-index: 10;
+}
+
+.rmp-ext-calendar-pill--green { background: var(--rmp-green-bg); color: var(--rmp-green); }
+.rmp-ext-calendar-pill--yellow { background: var(--rmp-yellow-bg); color: var(--rmp-yellow); }
+.rmp-ext-calendar-pill--red { background: var(--rmp-red-bg); color: var(--rmp-red); }
+
+/* ─── Loading Spinner ──────────────────────────────────────────────────────── */
+
+.rmp-ext-loading {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: 6px;
+  color: #9ca3af;
+  font-family: var(--rmp-font);
+  font-size: 11px;
+}
+
+.rmp-ext-loading__dot {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #6b7280;
+  animation: rmp-ext-pulse 1.2s ease-in-out infinite;
+}
+.rmp-ext-loading__dot:nth-child(2) { animation-delay: 0.2s; }
+.rmp-ext-loading__dot:nth-child(3) { animation-delay: 0.4s; }
+
+/* ─── Animations ───────────────────────────────────────────────────────────── */
+
+@keyframes rmp-ext-fadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes rmp-ext-pulse {
+  0%, 80%, 100% {
+    opacity: 0.3;
+    transform: scale(0.8);
+  }
+  40% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}

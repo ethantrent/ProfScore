@@ -1,0 +1,28 @@
+# Build artifacts
+node_modules/
+dist/
+*.zip
+
+# IDE / Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Extension packaging
+*.crx
+*.pem
+web-ext-artifacts/
+
+# Test artifacts
+test/coverage/
+
+# Environment
+.env
+.env.local

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ProfScore</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="popup">
+    <!-- Header -->
+    <header class="popup__header">
+      <div class="popup__brand">
+        <span class="popup__logo">⭐</span>
+        <div>
+          <h1 class="popup__title">ProfScore</h1>
+          <p class="popup__subtitle">RateMyProfessors Everywhere</p>
+        </div>
+      </div>
+      <label class="popup__toggle" id="toggle-enabled">
+        <input type="checkbox" checked>
+        <span class="popup__toggle-slider"></span>
+      </label>
+    </header>
+
+    <!-- Status Card -->
+    <div class="popup__card" id="status-card">
+      <div class="popup__status-icon" id="status-icon">🔍</div>
+      <div class="popup__status-text">
+        <p class="popup__status-primary" id="status-primary">Scanning page...</p>
+        <p class="popup__status-secondary" id="status-secondary">Detecting university</p>
+      </div>
+    </div>
+
+    <!-- Stats -->
+    <div class="popup__stats" id="stats-section" style="display:none">
+      <div class="popup__stat">
+        <span class="popup__stat-value" id="stat-professors">0</span>
+        <span class="popup__stat-label">Professors</span>
+      </div>
+      <div class="popup__stat">
+        <span class="popup__stat-value" id="stat-badges">0</span>
+        <span class="popup__stat-label">Rated</span>
+      </div>
+      <div class="popup__stat">
+        <span class="popup__stat-value" id="stat-cached">0</span>
+        <span class="popup__stat-label">Cached</span>
+      </div>
+    </div>
+
+    <!-- Actions -->
+    <div class="popup__actions">
+      <button class="popup__btn popup__btn--primary" id="btn-rescan">
+        🔄 Rescan Page
+      </button>
+      <button class="popup__btn popup__btn--secondary" id="btn-clear-cache">
+        🗑️ Clear Cache
+      </button>
+    </div>
+
+    <!-- Footer -->
+    <footer class="popup__footer">
+      <a href="#" id="btn-options" class="popup__footer-link">⚙️ Settings</a>
+      <span class="popup__footer-divider">·</span>
+      <a href="https://github.com" target="_blank" class="popup__footer-link">📖 Add Your University</a>
+      <span class="popup__footer-divider">·</span>
+      <span class="popup__version" id="version-text">v1.0.0</span>
+    </footer>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
