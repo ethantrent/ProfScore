@@ -1,69 +1,44 @@
 # ProfScore Privacy Policy
 
-**Last updated:** June 2026
+**Last updated:** September 16, 2026
 
-## Overview
+## Scope
 
-ProfScore ("the Extension") is a browser extension that displays RateMyProfessors ratings on university registration pages. This privacy policy explains what data the Extension accesses and how it is handled.
+ProfScore's browser extension displays RateMyProfessors information on registration pages. This document describes the extension's current source behavior and distinguishes it from the separate API and scheduler included in this repository.
 
-## Data Collection
+## Page access and changes
 
-**ProfScore does NOT collect, store, or transmit any personal data.**
+Content scripts read matching pages to detect professor names and identify the university. They add rating badges and tooltips; the BYU–I integration can reorder section rows. The extension therefore both reads and modifies page content.
 
-Specifically:
-- ❌ No user accounts or authentication
-- ❌ No browsing history tracking
-- ❌ No personal information collection
-- ❌ No analytics or telemetry
-- ❌ No cookies set by the Extension
-- ❌ No data sent to any server controlled by ProfScore
+The manifest includes broad page-match patterns such as `*.edu`, `*.ac.uk`, `*.edu.au`, and `*.ca`, as well as specific university domains, with execution in matching frames. Detection is not limited to a page on which the toolbar button was clicked.
 
-## Data the Extension Accesses
+## Outbound lookups
 
-### Page Content (Read-Only)
-The Extension reads the text content of university registration pages to identify professor names. It does NOT modify, copy, or transmit the page content to any external service.
+The background service worker sends HTTPS GraphQL requests directly to `www.ratemyprofessors.com`. Depending on the lookup, query values include school names, professor names, school IDs, or professor IDs. Professor names can come from the page being viewed. RateMyProfessors also receives normal network-request information, such as the originating IP address, and handles requests under its own policies.
 
-### RateMyProfessors API
-When a professor name is detected, the Extension queries the RateMyProfessors website (ratemyprofessors.com) to retrieve publicly available rating information. This query is:
-- Sent directly from your browser to ratemyprofessors.com
-- Contains only the professor's name and university name
-- Subject to RateMyProfessors' own privacy policy
+The extension does not upload the full registration page through this lookup flow. It does transmit the names and identifiers needed for a lookup, so it does not operate entirely offline or keep all accessed information on the device.
 
-### Local Storage
-The Extension stores the following data locally on your device using Chrome's `chrome.storage.local` API:
-- **Cached professor ratings** (rating, difficulty, tags) — expires after 24 hours
-- **Extension settings** (display preferences, selected university)
-- **Custom university configurations** you create
+## Local storage
 
-This data:
-- Never leaves your device
-- Can be cleared at any time via the Extension's settings
-- Is deleted when you uninstall the Extension
+The extension uses `chrome.storage.local` for cached lookup responses, settings, and custom university configurations. Cached responses default to a 24-hour validity check, with a shorter six-hour cache for some not-found results. An expired entry can remain in storage until it is accessed or the cache is cleared; expiry is not an automatic deletion guarantee.
 
-## Permissions Explained
+The extension provides a cache-clearing control. That control does not promise to erase settings, custom configurations, or information already received by RateMyProfessors. The reviewed extension code does not include user accounts or analytics/telemetry collection.
 
-| Permission | Why It's Needed |
-|-----------|----------------|
-| `storage` | Save cached ratings and settings locally |
-| `activeTab` | Read the current page to find professor names |
-| `scripting` | Inject rating badges into the page |
-| `host_permissions: ratemyprofessors.com` | Fetch rating data from RMP |
+## Permissions
 
-## Third-Party Services
+| Permission or declaration | Purpose and scope |
+|---|---|
+| `storage` | Store lookup cache, settings, and custom configurations locally. |
+| `activeTab`, `scripting` | Declared tab/script capabilities. These do not restrict the separately declared content-script page matches. |
+| RateMyProfessors host permission | Allow rating requests to the external service. |
+| Content-script matches | Run detection and inject interface elements on matching pages and frames. See [manifest.json](manifest.json) for the complete list. |
 
-The Extension communicates only with:
-- **RateMyProfessors (ratemyprofessors.com)** — to retrieve publicly available professor rating data
+## Separate API and scheduler
 
-No other third-party services are contacted.
+The extension's current service worker uses RateMyProfessors directly; it does not use the repository's Hono server by default. The separate scheduler's school-search interface calls that server at `localhost:3001`.
 
-## Children's Privacy
+If the server is used, it forwards lookup requests to RateMyProfessors and caches responses in memory. Its request logger records method, path, query string, status, and duration. Query strings may include searched names. Its rate limiter also uses client-address information. Log storage and retention depend on how that server is operated; this document does not promise local-only processing or a retention period for a separately hosted instance.
 
-The Extension does not knowingly collect data from children under 13.
+## Questions and changes
 
-## Changes
-
-This privacy policy may be updated. Changes will be noted in the Extension's changelog.
-
-## Contact
-
-For privacy-related questions, please open an issue on the project's GitHub repository.
+For questions about the code's data handling, [open an issue](https://github.com/ethantrent/ProfScore/issues). Avoid including private registration details in a public issue. Changes to this document are recorded in the repository's commit history.

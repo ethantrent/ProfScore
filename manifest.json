@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "ProfScore — RateMyProfessors Everywhere",
   "version": "1.0.0",
-  "description": "See RateMyProfessors ratings instantly on any university registration page. BYU-I I-Plan deep integration included.",
+  "description": "Look up professor ratings on course-registration pages, with configurable university detection and BYU-I I-Plan support.",
   "permissions": [
     "storage",
     "activeTab",

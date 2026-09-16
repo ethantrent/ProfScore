@@ -1,81 +1,67 @@
-# ⭐ ProfScore
+# ProfScore
 
-**The ultimate, universal RateMyProfessors integration for college registration portals.**
+A Chrome extension that looks up RateMyProfessors ratings from course-registration pages, with a BYU–Idaho-specific integration and configurable university detection. It brings rating information beside instructor names so students can inspect it while comparing sections.
 
-ProfScore is a Manifest V3 Chrome Extension that automatically finds professor names on your university's course registration page and instantly injects their RateMyProfessors rating, difficulty score, and "Would Take Again" percentage.
+## What is implemented
 
-No more copying and pasting names into new tabs!
+- Professor-name detection and in-page rating badges, with tooltips and links to RateMyProfessors.
+- BYU–I I-Plan integration, including sorting section rows by professor rating.
+- A background GraphQL client with local caching, request concurrency limits, timeouts, and retry handling.
+- Settings and custom university configurations stored in the browser.
 
----
+The registry contains **25 university configurations**. That is configuration coverage, not a verified compatibility guarantee. Page layouts, ambiguous names, missing ratings, and changes to the external API can affect results. Check that a result belongs to the intended instructor; ratings alone are not a complete assessment of teaching quality.
 
-## 🚀 Features
+## Start with the code
 
-- **Universal Detection Engine:** Works on over 70+ university portals natively using a combination of CSS selectors and contextual text analysis.
-- **BYU-Idaho Deep Integration:** Includes native DOM sorting for BYU-I I-Plan. Easily sort section rows by the highest professor rating with one click.
-- **In-Page Tooltips:** Hover over any injected rating badge to see detailed metrics and click straight through to the professor's RMP page.
-- **Zero-Friction Privacy:** Runs entirely locally on your machine. Does not require an account.
+| Area | Entry point |
+|---|---|
+| Page detection | [Detector](src/content/detector.js) and [university registry](src/config/universities.json) |
+| Page integration | [Content script](src/content/content.js) and [BYU–I injector](src/content/injectors/byui-iplan.js) |
+| Lookups and caching | [Background service worker](src/background/service-worker.js) |
+| User controls | [Popup](src/popup) and [options](src/options) |
+| Separate API | [Hono server](server/src/index.ts) and [routes](server/src/routes.ts) |
+| Separate scheduler | [Next.js web app](webapp) and [schedule optimizer](webapp/src/lib/optimizer.ts) |
 
-## 🛠 Project Structure
+The extension sends lookups directly to RateMyProfessors. The repository also contains a proxy API and a separate scheduler web app; starting the proxy does not automatically route extension traffic through it.
 
-This repository is a full-stack monorepo built in stages:
+## Try the extension locally
 
-1. **`src/`, `popup/`, `icons/`**: The core Chrome Extension (Vanilla JS, no build step required).
-2. **`server/`**: The High-Performance Backend API (Node.js, Hono, TypeScript). Acts as a proxy to the RateMyProfessors GraphQL API, implementing an LRU cache and rate-limiting to prevent server abuse.
-3. **`webapp/`**: The Standalone Scheduler App (Next.js, CSS Modules). A premium glassmorphic web app that automatically generates optimal, conflict-free schedules maximizing average professor ratings.
+```bash
+git clone https://github.com/ethantrent/ProfScore.git
+cd ProfScore
+```
 
----
+1. Open `chrome://extensions` in Chrome and enable Developer mode.
+2. Choose **Load unpacked** and select this repository's root folder, which contains `manifest.json`.
+3. Open a registration page covered by the manifest and university configuration. Inspect detected names and returned ratings before relying on them.
+4. After editing extension files, reload the extension and refresh the registration page.
 
-## 💻 Installation
+The extension is plain JavaScript and does not need a build step. See [CONTRIBUTING.md](CONTRIBUTING.md) for configuration fields and manual checks. The local HTML fixture is not an end-to-end compatibility test.
 
-### 1. Chrome Extension (Developer Mode)
-1. Download or clone this repository.
-2. Open Google Chrome and navigate to `chrome://extensions`.
-3. Enable **Developer mode** in the top right corner.
-4. Click **Load unpacked** and select the root folder of this repository (the folder containing `manifest.json`).
-5. Open your university registration portal and watch the ratings appear!
+## Separate API and scheduler
 
-### 2. Backend API
-The extension by default points to the RateMyProfessors API. If you want to run the proxy server locally:
+For the API, use Node 20 or later and run:
+
 ```bash
 cd server
-npm install
+npm ci
 npm run dev
 ```
-*(Runs on http://localhost:3001)*
 
-### 3. Next.js Scheduler Web App
-To use the standalone multi-schedule optimizer:
+The API defaults to `http://localhost:3001`. In another terminal, from the repository root:
+
 ```bash
 cd webapp
-npm install
+npm ci
 npm run dev
 ```
-*(Runs on http://localhost:3000)*
 
----
+The scheduler runs at `http://localhost:3000`; its school search currently uses the local API on port 3001. Each package has its own lockfile and scripts. API typechecking is `npm run lint` from `server`; web-app linting is `npm run lint` from `webapp`. No cross-university compatibility or current passing test run is claimed by this documentation update.
 
-## 🤝 Contributing
+## Data handling
 
-We rely on the community to expand support to more universities! 
+Detection and caching run in the browser, but lookups are network requests. Professor/school names and identifiers are sent to RateMyProfessors. The extension modifies registration pages by adding interface elements and, for BYU–I, sorting rows. The optional server has separate request logging. Read the [privacy policy](PRIVACY_POLICY.md) for the scope and details.
 
-If the extension isn't perfectly parsing your school's registration page, you can easily add support.
-1. Open `src/config/universities.json`.
-2. Add a new JSON block with your university's `domains` and `selectors`.
-3. Submit a Pull Request!
+## Contributing and license
 
-```json
-{
-  "id": "yourschool",
-  "name": "Your University Name",
-  "domains": ["registration.yourschool.edu"],
-  "injector": "generic",
-  "selectors": {
-    "professorName": ".instructor-column",
-    "sectionCard": "tr.course-row"
-  },
-  "nameFormat": "Last, First"
-}
-```
-
-## 📄 License
-MIT License. See [LICENSE](LICENSE) for details.
+See [CONTRIBUTING.md](CONTRIBUTING.md) for adding a university and reporting a reproducible issue. MIT License; see [LICENSE](LICENSE).

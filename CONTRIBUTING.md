@@ -15,7 +15,7 @@ The easiest way to contribute is to add your university to the config registry. 
 3. **Professor name CSS selector** (optional but helpful):
    - On your registration page, right-click a professor's name → "Inspect"
    - Note the CSS class or element type (e.g., `.instructor-name`, `td.faculty`)
-   - If you can't find one, that's OK — the universal detector will try to find names automatically
+   - If you can't find one, that's OK — the generic detector will try to find names automatically
 
 ### Step 2: Edit the Config
 
@@ -73,7 +73,7 @@ If the extension doesn't work correctly on your university's page:
 
 1. Open the browser console (F12 → Console tab)
 2. Look for `[ProfScore]` error messages
-3. Take a screenshot of the registration page showing where professor names appear
+3. Prepare a screenshot showing where professor names appear; redact student names, IDs, schedules, and other private information before sharing.
 4. Open an issue with:
    - Your university name
    - The URL of the registration page
@@ -88,7 +88,9 @@ If the extension doesn't work correctly on your university's page:
 2. Open `chrome://extensions/` → Enable Developer Mode
 3. Click "Load unpacked" → select the project directory
 4. Make changes → click the reload icon on the extension card
-5. Open `test/test-page.html` and use the popup's "Rescan Page" button to test
+5. Use a registration page matching the manifest to check actual detection. Record the browser version, page layout, expected instructor match, and observed result.
+
+`test/test-page.html` is a layout fixture. The current manifest does not match `file://` or localhost URLs, so opening that file and clicking Rescan Page does not establish that the extension ran. A configuration entry alone is not a passing compatibility test.
 
 ### Project Structure
 
